@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Isso é pra ti, Dudu 💜</title>
+
+    <style>
+        body {
+    margin: 0;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+    background: linear-gradient(45deg, #001f3f, #0074D9, #00c3ff);
+    color: white;
+}
+
+        .container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 30px;
+    border-radius: 20px;
+    width: 300px;
+    box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+}
+
+        img {
+            width: 150px;
+            border-radius: 50%;
+            margin-top: 20px;
+        }
+
+        .card {
+            font-size: 16px;
+            line-height: 1.6;
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        @keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+    </style>
+</head>
+<div id="chuva"></div>
+<script>
+function criarEmoji() {
+    const emoji = document.createElement("div");
+    emoji.innerText = "🌈";
+
+    emoji.style.position = "fixed";
+    emoji.style.top = "-20px";
+    emoji.style.left = Math.random() * window.innerWidth + "px";
+    emoji.style.fontSize = "30px";
+
+    document.body.appendChild(emoji);
+
+    let pos = 0;
+
+    const queda = setInterval(() => {
+        pos += 5;
+        emoji.style.top = pos + "px";
+
+        if (pos > window.innerHeight) {
+            clearInterval(queda);
+            emoji.remove();
+        }
+    }, 30);
+}
+
+// cria um emoji a cada 500ms
+setInterval(criarEmoji, 500);
+</script>
+<body>
+
+    <div class="container">
+
+        <h1>Isso é pra ti, Dudu💙</h1>
+
+        <img src="https://via.placeholder.com/150">
+
+        <div class="card">
+            <p style="animation: aparecer 2s;">
+                Bah, Dudu… queria te dizer um bagulho de verdade.
+
+                Tu é uma pessoa muito especial pra mim, de coração mesmo.
+                Tu sempre consegue arrancar risada, sempre tá junto,
+                e isso vale muito.
+
+                Eu curto demais tua amizade, teu jeito, e tudo que tu é.
+
+                Obrigado por ser esse amigo incrível, Eduardo… ou melhor, meu Dudu 💙
+            </p>
+        </div>
+
+        <!-- 🎵 MÚSICA -->
+        <audio id="musica" loop>
+            <source src="dudu.mp3" type="audio/mp3">
+        </audio>
+
+        <!-- 🔘 BOTÃO -->
+        <button onclick="tocarMusica()">
+            clique aqui
+        </button>
+
+    </div>
+
+    <script>
+        function tocarMusica() {
+            document.getElementById("musica").play();
+        }
+    </script>
+
+</body>
+</html>
